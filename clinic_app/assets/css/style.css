@@ -1,0 +1,135 @@
+/* ============================================================
+   assets/css/style.css — ClinicMS custom styles
+   ============================================================ */
+
+/* ── Root variables ─────────────────────────────────────── */
+:root {
+    --clinic-primary:   #0d6efd;
+    --clinic-success:   #198754;
+    --clinic-warning:   #ffc107;
+    --clinic-danger:    #dc3545;
+    --clinic-bg:        #f4f6f9;
+    --card-shadow:      0 2px 12px rgba(0,0,0,.08);
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+body {
+    background-color: var(--clinic-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #333;
+}
+
+/* ── Navbar tweaks ──────────────────────────────────────── */
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: .5px;
+}
+
+/* ── Cards ──────────────────────────────────────────────── */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+}
+
+/* ── Stat cards (dashboard) ─────────────────────────────── */
+.stat-card {
+    border-left: 4px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.12);
+}
+
+.stat-card.stat-total     { border-color: var(--clinic-primary); }
+.stat-card.stat-pending   { border-color: var(--clinic-warning); }
+.stat-card.stat-finished  { border-color: var(--clinic-success); }
+.stat-card.stat-cancelled { border-color: var(--clinic-danger);  }
+
+.stat-icon {
+    font-size: 2.5rem;
+    opacity: .15;
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: .7;
+}
+
+/* ── Auth pages ─────────────────────────────────────────── */
+.auth-wrapper {
+    min-height: calc(100vh - 120px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-card .card-body {
+    padding: 2rem 2.5rem;
+}
+
+/* ── Table tweaks ───────────────────────────────────────── */
+.table-hover tbody tr:hover {
+    background-color: rgba(13, 110, 253, .05);
+}
+
+/* ── Status badges ──────────────────────────────────────── */
+.badge-pending   { background-color: #fff3cd; color: #856404; }
+.badge-finished  { background-color: #d1e7dd; color: #0f5132; }
+.badge-cancelled { background-color: #f8d7da; color: #842029; }
+
+/* ── Hero section (home) ────────────────────────────────── */
+.hero {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 24px rgba(13,110,253,.3);
+}
+
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; }
+.hero p   { font-size: 1.1rem; opacity: .9; }
+
+/* ── Chart container ────────────────────────────────────── */
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+/* ── Form controls ──────────────────────────────────────── */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--clinic-primary);
+    box-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+}
+
+/* ── Utility ────────────────────────────────────────────── */
+.cursor-pointer { cursor: pointer; }
+
+/* ── Responsive table ───────────────────────────────────── */
+@media (max-width: 576px) {
+    .auth-card .card-body { padding: 1.5rem 1.2rem; }
+    .stat-value           { font-size: 1.7rem; }
+}
